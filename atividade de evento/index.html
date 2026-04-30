@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soukoukai Drift Experience 2026</title>
+
+<style>
+
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    z-index: 1000;
+}
+
+/* LOGO MELHORADO */
+nav h2 {
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, red, orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px red;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover { color: red; }
+
+/* HEADER */
+header {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+header h1 {
+    position: relative;
+    font-size: 3rem;
+    z-index: 1;
+    text-transform: uppercase;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    50% { text-shadow: -2px -2px cyan; }
+    100% { text-shadow: 2px 2px red; }
+}
+
+/* CONTADOR */
+#countdown {
+    margin-top: 20px;
+    font-size: 1.5rem;
+}
+
+/* BOTÃO */
+button {
+    background: transparent;
+    border: 2px solid red;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: pulse 1.5s infinite;
+}
+
+button:hover {
+    background: red;
+    box-shadow: 0 0 20px red, 0 0 40px red;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px red; }
+    50% { box-shadow: 0 0 30px red; }
+    100% { box-shadow: 0 0 10px red; }
+}
+
+/* SECTIONS ORGANIZADAS */
+section {
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: auto;
+    border-bottom: 1px solid rgba(255,0,0,0.2);
+}
+
+section h2 {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: red;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #111;
+    padding: 20px;
+    border-left: 4px solid red;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05) rotate(-1deg);
+}
+
+/* FORM */
+.form-box {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid red;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 5px;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* CHECKBOX CENTRALIZADO */
+.checkbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* CONTATO */
+.contact-box {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid red;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* CHAT */
+#chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: red;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#chatbot {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    width: 250px;
+    background: #111;
+    border: 1px solid red;
+    display: none;
+}
+
+#chat-header {
+    background: red;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#chat-body {
+    height: 150px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+#chat-input {
+    width: 100%;
+    padding: 8px;
+    border: none;
+}
+
+/* SMOKE */
+.smoke {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: url('https://i.imgur.com/8zQ6Z6T.png') repeat-x;
+    animation: smokeMove 10s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes smokeMove {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="smoke"></div>
+
+<nav>
+    <h2>Soukoukai Drift</h2>
+    <div>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#programacao">Programação</a>
+        <a href="#inscricao">Inscrição</a>
+        <a href="#contato">Contato</a>
+    </div>
+</nav>
+
+<header id="inicio">
+    <div>
+        <h1>Soukoukai Drift Experience 2026</h1>
+        <p> O MAIOR EVENTO DE DRIFT DO ANO</p>
+        <br>  
+    </div>
+</header>
+
+<section id="sobre">
+    <h2>Sobre</h2>
+    <p style="font-size: 1.5rem; line-height: 1.6; text-shadow: 0 0 10px red;">
+O evento definitivo de drift onde a adrenalina domina, motores rugem no limite e pilotos extremos desafiam as leis da física em manobras insanas, queimando pneus, levantando fumaça e transformando cada curva em um espetáculo de pura velocidade e controle absoluto.
+</p>
+</section>
+
+<section id="programacao">
+    <h2>Programação</h2>
+    <div class="cards">
+        <div class="card"><h3>09:00</h3><p>Abertura</p></div>
+        <div class="card"><h3>11:00</h3><p>Treinos</p></div>
+        <div class="card"><h3>14:00</h3><p>Batalhas</p></div>
+        <div class="card"><h3>18:00</h3><p>Final</p></div>
+    </div>
+</section>
+
+<section id="inscricao">
+    <h2>Inscreva-se</h2>
+
+    <form class="form-box">
+        <input type="text" placeholder="Nome completo" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Telefone">
+
+        <select required>
+            <option value="">Tipo de participação</option>
+            <option>Público</option>
+            <option>Piloto</option>
+            <option>Equipe</option>
+        </select>
+
+        <select required>
+            <option value="">Nível de experiência</option>
+            <option>Iniciante</option>
+            <option>Intermediário</option>
+            <option>Profissional</option>
+        </select>
+
+        <textarea placeholder="Observações (opcional)"></textarea>
+        
+        <button type="submit">🔥 Confirmar Inscrição</button>
+    </form>
+</section>
+
+<section id="contato">
+    <h2>Contato</h2>
+
+    <div class="contact-box">
+        <input placeholder="Nome">
+        <input placeholder="Email">
+        <textarea placeholder="Mensagem"></textarea>
+        <button>Enviar mensagem</button>
+    </div>
+</section>
+
+<div id="chat-toggle">💬</div>
+
+<div id="chatbot">
+    <div id="chat-header">
+        🤖 DriftBot
+        <span id="close-chat">✖</span>
+    </div>
+    <div id="chat-body"></div>
+    <input id="chat-input" placeholder="Pergunte algo...">
+</div>
+
+<script>
+let date = new Date("Jan 10, 2026 09:00:00").getTime();
+
+setInterval(() => {
+    let now = new Date().getTime();
+    let gap = date - now;
+    let d = Math.floor(gap / (1000*60*60*24));
+    let h = Math.floor((gap % (1000*60*60*24))/(1000*60*60));
+    document.getElementById("countdown").innerHTML = d+" dias "+h+"h";
+}, 1000);
+
+const chatbot = document.getElementById("chatbot");
+
+document.getElementById("chat-toggle").onclick = () => {
+    chatbot.style.display = "block";
+};
+
+document.getElementById("close-chat").onclick = () => {
+    chatbot.style.display = "none";
+};
+</script>
+
+</body>
+</html>
